@@ -1,0 +1,167 @@
+/* StepCard.module.css */
+
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Aurora / blue: animated left accent stripe on active */
+.card.active {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* Cream-mode active: warm glow instead of colour stripe */
+.card.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.card.done {
+  border-color: var(--done-border);
+  background: var(--done-bg);
+  opacity: 0.92;
+}
+
+.card.done::before {
+  background: var(--done-border);
+}
+
+/* Header row */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.numBadge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-sunken);
+  border: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+  font-family: var(--font-mono);
+}
+
+.card.done .numBadge {
+  background: var(--done-bg);
+  color: var(--done-text);
+  border-color: var(--done-border);
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.card.active .label {
+  color: var(--accent);
+}
+
+.card.done .label {
+  color: var(--done-text);
+}
+
+/* Question */
+.question {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+/* Textarea */
+.textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-sunken);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.textarea:focus {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+.textarea:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.textarea::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Why tag */
+.why {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 7px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Nav row */
+.navRow {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.nextBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.nextBtn:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nextBtn:active {
+  transform: scale(0.98);
+}

@@ -1,0 +1,159 @@
+/* Navbar.module.css */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 0.5px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brandIcon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Nav links */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navLink {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.navLink:hover {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+}
+
+.navLink.active {
+  color: var(--text-primary);
+  background: var(--accent-bg);
+}
+
+/* Spacer pushes controls to right */
+.nav {
+  margin-right: auto;
+}
+
+/* Controls cluster */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Theme group */
+.themeGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-sunken);
+  border: 0.5px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.themeBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.themeBtn:hover {
+  background: var(--border-light);
+}
+
+.themeBtnActive {
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.themeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot_cream  { background: #C8A96E; }
+.dot_blue   { background: #1850AD; }
+.dot_aurora { background: linear-gradient(135deg, #1238C8, #0A8F84); }
+
+.themeLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Dark toggle */
+.darkBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-sunken);
+  border: 0.5px solid var(--border-light);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.darkBtn:hover {
+  background: var(--border-light);
+  color: var(--text-primary);
+}
+
+/* Mobile: hide theme labels */
+@media (max-width: 600px) {
+  .themeLabel { display: none; }
+  .themeBtn { padding: 3px 6px; }
+  .brandName { display: none; }
+}
